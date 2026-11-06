@@ -1,0 +1,235 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<style>
+    body[data-theme="dark"] {
+        background-color: #0d1117;
+        color: #c9d1d9;
+    }
+
+    .admin-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+    }
+
+    .admin-card.success {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    }
+
+    .admin-card.warning {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+
+    .admin-card.info {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+</style>
+
+<div class="container-fluid py-4">
+    <div class="d-flex align-items-center mb-4">
+        {% if user.profile.profile_picture %}
+        <img src="{{ user.profile.profile_picture.url }}" alt="Profile" class="rounded-circle me-3 shadow-sm"
+            style="width: 64px; height: 64px; object-fit: cover;">
+        {% endif %}
+        <h1 class="mb-0">Admin Dashboard</h1>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card admin-card">
+                <div class="card-body">
+                    <h5 class="card-title">Total Users</h5>
+                    <h2 class="mb-0">{{ total_users }}</h2>
+                    <small>Customers: {{ total_customers }} | Bakers: {{ total_bakers }}</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card admin-card success">
+                <div class="card-body">
+                    <h5 class="card-title">Total Revenue</h5>
+                    <h2 class="mb-0">₹{{ total_revenue|floatformat:2 }}</h2>
+                    <small>This Month: ₹{{ monthly_revenue|floatformat:2 }}</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card admin-card info">
+                <div class="card-body">
+                    <h5 class="card-title">Total Orders</h5>
+                    <h2 class="mb-0">{{ total_orders }}</h2>
+                    <small>All time orders</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card admin-card warning">
+                <div class="card-body">
+                    <h5 class="card-title">Platform Commission</h5>
+                    <h2 class="mb-0">₹{{ total_commission|floatformat:2 }}</h2>
+                    <small>Pending Bakers: {{ pending_bakers }}</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Monthly Revenue</h5>
+                    <canvas id="revenueChart" height="100"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">User Growth</h5>
+                    <canvas id="userGrowthChart" height="100"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Recent Orders</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for order in recent_orders %}
+                                <tr>
+                                    <td>{{ order.order_id }}</td>
+                                    <td>{{ order.customer.username }}</td>
+                                    <td>₹{{ order.total_amount }}</td>
+                                    <td><span class="badge bg-primary">{{ order.get_status_display }}</span></td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="4" class="text-center">No recent orders</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Recent Audit Logs</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Action</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for log in recent_audit_logs %}
+                                <tr>
+                                    <td>{{ log.user.username|default:"System" }}</td>
+                                    <td>{{ log.get_action_display }}</td>
+                                    <td>{{ log.created_at|timesince }} ago</td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="3" class="text-center">No audit logs</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Quick Actions</h5>
+                    <a href="{% url 'admin_bakers' %}" class="btn btn-primary me-2">Manage Bakers</a>
+                    <a href="{% url 'admin_users' %}" class="btn btn-secondary me-2">Manage Users</a>
+                    <a href="{% url 'admin_audit_logs' %}" class="btn btn-info me-2">View Audit Logs</a>
+                    <a href="{% url 'admin_analytics' %}" class="btn btn-success">Advanced Analytics</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{{ chart_data | json_script:"adminChartData" }}
+<script>
+    // Revenue Chart
+    const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+    // Use json_script for safe data passing
+
+    const chartData = JSON.parse(document.getElementById('adminChartData').textContent);
+    const revenueData = chartData.monthly_revenue;
+    new Chart(revenueCtx, {
+        type: 'line',
+        data: {
+            labels: revenueData.map(d => d.month),
+            datasets: [{
+                label: 'Revenue (₹)',
+                data: revenueData.map(d => d.revenue),
+                borderColor: 'rgb(75, 192, 192)',
+                backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                tension: 0.1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+    // User Growth Chart
+    const userCtx = document.getElementById('userGrowthChart').getContext('2d');
+    const userData = chartData.user_growth;
+    new Chart(userCtx, {
+        type: 'bar',
+        data: {
+            labels: userData.map(d => d.month),
+            datasets: [{
+                label: 'New Users',
+                data: userData.map(d => d.users),
+                backgroundColor: 'rgba(54, 162, 235, 0.6)'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+</script>
+{% endblock %}

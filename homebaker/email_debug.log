@@ -1,0 +1,15 @@
+
+[2026-02-14 10:21:22.581039+00:00] Attempting to send to avincvarghese@gmail.com
+ERROR: HTTP Error 403: Forbidden
+Error Body: b'{"errors":[{"message":"The from address does not match a verified Sender Identity. Mail cannot be sent until this error is resolved. Visit https://sendgrid.com/docs/for-developers/sending-email/sender-identity/ to see the Sender Identity requirements","field":"from","help":null}]}'
+
+[2026-02-14 10:25:27.073917+00:00] SMTP ERROR: (535, b'5.7.8 Username and Password not accepted. For more information, go to\n5.7.8  https://support.google.com/mail/?p=BadCredentials 98e67ed59e1d1-3567ebc34c4sm10832816a91.13 - gsmtp')
+
+[2026-02-14 10:34:36.115073+00:00] SendGrid ERROR: HTTP Error 403: Forbidden
+Error Body: b'{"errors":[{"message":"The from address does not match a verified Sender Identity. Mail cannot be sent until this error is resolved. Visit https://sendgrid.com/docs/for-developers/sending-email/sender-identity/ to see the Sender Identity requirements","field":"from","help":null}]}'
+
+[2026-02-14 11:51:50.131412+00:00] Email ERROR: [Errno 11001] getaddrinfo failed
+
+[2026-02-14 11:52:51.083538+00:00] Email ERROR: [WinError 10051] A socket operation was attempted to an unreachable network
+
+[2026-02-14 11:53:29.179127+00:00] Email ERROR: [Errno 11001] getaddrinfo failed

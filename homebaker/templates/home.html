@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<div class="row align-items-center mb-5 pb-5">
+    <div class="col-lg-6 mb-4 mb-lg-0">
+        <h1 class="fw-bold display-4 mb-4" style="color: var(--text-primary);">
+            Fresh Cakes from<br>Trusted Home Bakers
+        </h1>
+        <p class="lead text-muted mb-4" style="line-height: 1.8;">
+            Discover handcrafted cakes made with love. Simple ordering, elegant designs, 
+            and a delightful experience for every celebration.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+            <a href="{% url 'cakes' %}" class="btn btn-primary btn-lg px-4">
+                Browse Cakes
+            </a>
+            <a href="{% url 'register' %}" class="btn btn-outline-primary btn-lg px-4">
+                Become a Baker
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-6 text-center">
+        <img
+            src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=900&auto=format&fit=crop"
+            class="img-fluid rounded-3 shadow-lg"
+            alt="Cake display"
+            style="max-height: 500px; width: 100%; object-fit: cover; display: block;">
+    </div>
+</div>
+
+<!-- FEATURES SECTION -->
+<div class="row g-4 mt-5 pt-5">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100 p-4">
+            <div class="mb-3" style="font-size: 2.5rem;">🎂</div>
+            <h5 class="fw-bold mb-3">Custom Orders</h5>
+            <p class="text-muted mb-0" style="line-height: 1.7;">
+                Choose cakes for birthdays, weddings, and special occasions
+                with personalized messages and designs.
+            </p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100 p-4">
+            <div class="mb-3" style="font-size: 2.5rem;">✅</div>
+            <h5 class="fw-bold mb-3">Verified Bakers</h5>
+            <p class="text-muted mb-0" style="line-height: 1.7;">
+                Order confidently from experienced and verified home bakers
+                focused on quality and hygiene.
+            </p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100 p-4">
+            <div class="mb-3" style="font-size: 2.5rem;">📅</div>
+            <h5 class="fw-bold mb-3">Pre-Order System</h5>
+            <p class="text-muted mb-0" style="line-height: 1.7;">
+                Schedule orders in advance to ensure freshness, availability,
+                and timely delivery.
+            </p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

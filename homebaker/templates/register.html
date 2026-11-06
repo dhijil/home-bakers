@@ -1,0 +1,228 @@
+{% extends 'base.html' %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold mb-2" style="color: var(--text-primary);">Create Account</h2>
+            <p class="text-muted">Join us and start ordering delicious cakes</p>
+        </div>
+
+        <div class="card border-0 shadow-sm p-4 p-md-5">
+
+            <form method="POST" id="registerForm" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {% for error in form.non_field_errors %}
+                    {{ error }}
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <!-- Full Name -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold mb-2">Full Name</label>
+                    {{ form.full_name }}
+                    {% if form.full_name.errors %}
+                    <div class="text-danger small">{{ form.full_name.errors }}</div>
+                    {% endif %}
+                </div>
+
+
+                <!-- Email -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold mb-2">Email Address</label>
+                    {{ form.email }}
+                    {% if form.email.errors %}
+                    <div class="text-danger small">{{ form.email.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Phone Number -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold mb-2">Phone Number</label>
+                    {{ form.phone_number }}
+                    {% if form.phone_number.errors %}
+                    <div class="text-danger small">{{ form.phone_number.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Password -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold mb-2">Password</label>
+                    <div class="input-group">
+                        {{ form.password1 }}
+                        <button class="btn btn-outline-secondary" type="button" id="togglePassword1">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    {% if form.password1.errors %}
+                    <div class="text-danger small">{{ form.password1.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold mb-2">Confirm Password</label>
+                    <div class="input-group">
+                        {{ form.password2 }}
+                        <button class="btn btn-outline-secondary" type="button" id="togglePassword2">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    {% if form.password2.errors %}
+                    <div class="text-danger small">{{ form.password2.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Role -->
+                <div class="mb-4">
+                    <label class="form-label fw-semibold mb-2">Register As</label>
+                    <div class="d-flex gap-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="role" id="role_customer" value="customer"
+                                checked>
+                            <label class="form-check-label" for="role_customer">
+                                Customer
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="role" id="role_baker" value="baker">
+                            <label class="form-check-label" for="role_baker">
+                                Baker
+                            </label>
+                        </div>
+                    </div>
+                    {% if form.role.errors %}
+                    <div class="text-danger small">{{ form.role.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Baker Fields (Hidden by default) -->
+                <div id="bakerFields" style="display: none;">
+                    <h5 class="mb-3 text-primary border-bottom pb-2">Baker Details</h5>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold mb-2">Shop Name</label>
+                        {{ form.shop_name }}
+                        {% if form.shop_name.errors %}
+                        <div class="text-danger small">{{ form.shop_name.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold mb-2">Shop Address</label>
+                        {{ form.address }}
+                        {% if form.address.errors %}
+                        <div class="text-danger small">{{ form.address.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold mb-2">City</label>
+                            {{ form.city }}
+                            {% if form.city.errors %}
+                            <div class="text-danger small">{{ form.city.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold mb-2">Pincode</label>
+                            {{ form.pincode }}
+                            {% if form.pincode.errors %}
+                            <div class="text-danger small">{{ form.pincode.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold mb-2">FSSAI License Number</label>
+                        {{ form.license_number }}
+                        {% if form.license_number.errors %}
+                        <div class="text-danger small">{{ form.license_number.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold mb-2">FSSAI Certificate Image</label>
+                        {{ form.fssai_certificate }}
+                        {% if form.fssai_certificate.errors %}
+                        <div class="text-danger small">{{ form.fssai_certificate.errors }}</div>
+                        {% endif %}
+                        <div class="form-text text-muted">Upload your FSSAI certificate (Image only)</div>
+                    </div>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" class="btn btn-primary w-100 btn-lg">
+                    Register
+                </button>
+            </form>
+
+            <div class="text-center mt-4">
+                <small class="text-muted">
+                    Already have an account? <a href="{% url 'login' %}" class="text-decoration-none">Login here</a>
+                </small>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Role toggle logic
+        const roleRadios = document.querySelectorAll('input[name="role"]');
+        const bakerFields = document.getElementById('bakerFields');
+
+        function toggleBakerFields() {
+            if (bakerFields) {
+                // Find checked radio
+                const checkedRadio = document.querySelector('input[name="role"]:checked');
+                if (checkedRadio && checkedRadio.value === 'baker') {
+                    bakerFields.style.display = 'block';
+                } else {
+                    bakerFields.style.display = 'none';
+                }
+            }
+        }
+
+        roleRadios.forEach(radio => {
+            radio.addEventListener('change', toggleBakerFields);
+        });
+
+        // Run on load
+        toggleBakerFields();
+
+        // Password toggle logic
+        function setupPasswordToggle(inputId, toggleId) {
+            const toggleBtn = document.getElementById(toggleId);
+            // Django renders the input with id="id_<fieldname>"
+            const passwordInput = document.getElementById(inputId);
+
+            if (toggleBtn && passwordInput) {
+                toggleBtn.addEventListener('click', function () {
+                    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                    passwordInput.setAttribute('type', type);
+
+                    const icon = this.querySelector('i');
+                    if (type === 'text') {
+                        icon.classList.remove('fa-eye');
+                        icon.classList.add('fa-eye-slash');
+                    } else {
+                        icon.classList.remove('fa-eye-slash');
+                        icon.classList.add('fa-eye');
+                    }
+                });
+            }
+        }
+
+        setupPasswordToggle('id_password1', 'togglePassword1');
+        setupPasswordToggle('id_password2', 'togglePassword2');
+    });
+</script>
+{% endblock %}

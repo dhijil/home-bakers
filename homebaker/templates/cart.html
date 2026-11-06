@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Shopping Cart{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="mb-4">Shopping Cart</h2>
+
+    {% if cart_items %}
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Cake</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in cart_items %}
+                            <tr>
+                                <td>
+                                    {% if item.image_url %}
+                                    <img src="{{ item.image_url }}" alt="{{ item.cake.name }}"
+                                        style="width: 50px; height: 50px; object-fit: cover; margin-right: 10px;"
+                                        class="rounded float-start">
+                                    {% endif %}
+                                    <strong>{{ item.cake.name }}</strong><br>
+                                    <small class="text-muted">{{ item.cake.get_flavor_display }}</small>
+                                </td>
+                                <td>₹{{ item.price }}</td>
+                                <td>{{ item.quantity }}</td>
+                                <td>₹{{ item.total|floatformat:2 }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Order Summary</h5>
+                    <table class="table table-sm">
+                        <tr>
+                            <td>Subtotal:</td>
+                            <td class="text-end">₹{{ subtotal|floatformat:2 }}</td>
+                        </tr>
+                        <tr>
+                            <td>Delivery:</td>
+                            <td class="text-end">₹{{ delivery_charge|floatformat:2 }}</td>
+                        </tr>
+                        <tr class="fw-bold">
+                            <td>Total:</td>
+                            <td class="text-end">₹{{ grand_total|floatformat:2 }}</td>
+                        </tr>
+                    </table>
+                    <a href="{% url 'checkout' %}" class="btn btn-primary w-100">Proceed to Checkout</a>
+                    <a href="{% url 'cakes' %}" class="btn btn-outline-secondary w-100 mt-2">Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-info text-center">
+        <p class="mb-0">Your cart is empty. <a href="{% url 'cakes' %}">Browse cakes</a></p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
